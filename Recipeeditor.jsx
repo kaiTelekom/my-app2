@@ -16,6 +16,15 @@ export default function Recipeeditor({ onSave, defaultRecipe }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (
+      !formData.title ||
+      !formData.description ||
+      !formData.ingredients ||
+      !formData.instructions
+    ) {
+      alert("Please fill in all fields!");
+      return;
+    }
     onSave(formData);
     setFormData({
       title: "",
@@ -25,7 +34,9 @@ export default function Recipeeditor({ onSave, defaultRecipe }) {
     });
   };
 
-  useEffect(() => {setFormData(defaultRecipe);}, [defaultRecipe]);
+  useEffect(() => {
+    setFormData(defaultRecipe);
+  }, [defaultRecipe]);
 
   console.log("defaultrecipe: ", defaultRecipe);
   return (
